@@ -1,0 +1,93 @@
+# flare-credit .gitignore
+# started this list in like jan, keeps growing. thanks Kofi for the cems key fiasco
+
+# --- secrets / keys ---
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+secrets.local.json
+config.local.*
+.env
+.env.*
+!.env.example
+epa_credentials.json
+# TODO: ask Renata why she keeps committing creds_staging.json — CR-2291
+creds_staging.json
+creds_prod.json
+aws_keys.txt
+stripe_config.json
+# ugh
+**/private_keys/
+
+# CEMS hardware interface files
+cems/keys/
+cems/hw_certs/
+*.cems_key
+*.hwid
+cems_device_*.cfg
+calibration_backup_*.bin
+# не трогай эти файлы — они нужны только на железе
+sensor_auth/
+
+# EPA submission staging
+epa_staging/
+epa_submissions/staging/
+epa_submissions/drafts/
+epa_submissions/signed/
+# DO NOT commit the signed XMLs, happened once, never again, JIRA-8827
+*.epa_signed
+*.xml.signed
+submission_queue/
+pending_submits/
+
+# compiled / build artifacts
+dist/
+build/
+out/
+*.pyc
+__pycache__/
+*.class
+*.o
+*.so
+*.dll
+*.exe
+.gradle/
+target/
+*.egg-info/
+.eggs/
+
+# logs — especially the methane sensor dump logs, they're huge
+logs/
+*.log
+*.log.*
+methane_dump_*.csv
+flare_telemetry_raw/
+# these can be like 800mb per day, learned the hard way — blocked since Feb 3
+sensor_output/raw/
+
+# node / python / etc
+node_modules/
+.venv/
+venv/
+env/
+.tox/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+poetry.lock
+# wait do we want to commit poetry.lock or not? ask Dmitri
+
+# IDE and OS junk
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local dev overrides
+docker-compose.override.yml
+localstack_data/
